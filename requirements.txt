@@ -1,0 +1,16 @@
+# Speech-to-text
+faster-whisper>=1.0.0
+
+# Audio capture
+PyAudio>=0.2.13
+
+# LCD display
+pygame>=2.5.0
+numpy>=1.24
+scipy>=1.11
+
+# Note: the following are installed via apt (system packages):
+#   python3-dbus        - D-Bus bindings for BT HID server
+#   python3-gi          - GLib main loop
+#   python3-gpiod       - GPIO for push-to-talk button (optional)
+#   python3-pygame      - LCD display (also available via pip)

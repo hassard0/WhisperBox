@@ -1,0 +1,26 @@
+[Unit]
+Description=Voice to Bluetooth Keyboard
+After=bt-hid-keyboard.service bluetooth.target sound.target network-online.target
+Wants=network-online.target
+Wants=bt-hid-keyboard.service
+Requires=bt-hid-keyboard.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/voice-keyboard/src/main.py --threshold 80
+WorkingDirectory=/opt/voice-keyboard/src
+Restart=on-failure
+RestartSec=5
+User=root
+Group=root
+Environment=PYTHONPATH=/opt/voice-keyboard/src
+# Set USE_GEMMA=1 to enable Gemma 4 post-processing
+Environment=USE_GEMMA=1
+Environment=GEMMA_MODEL=gemma3:1b
+Environment=QUERY_MODEL=gemma4:e2b
+Environment=WHISPER_MODEL=base.en
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

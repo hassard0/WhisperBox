@@ -1,0 +1,28 @@
+# ---- Large binaries (fetched by fetch_models.sh / install.sh) ----
+bin/ollama-linux-arm64.tar.zst
+bin/ollama*
+models/gemma/
+models/whisper/
+models/huggingface/
+models/piper/*.onnx
+models/piper/*.onnx.json
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# ---- Local state that should never be committed ----
+/boot/firmware/voxpi-wifi.conf
+voxpi-wifi.conf
+*.log
+*.wav
